@@ -1,0 +1,29 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import Layout from '~/layouts/Layout.astro';
+import { BASE, getTool, relatedFor } from '~/data/tools';
+
+interface Props {
+  slug: string;
+}
+const tool = getTool(Astro.props.slug);
+const url = `https://oriz.in${BASE}${tool.slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    applicationCategory: 'SecurityApplication',
+    operatingSystem: 'Web',
+    url,
+    description: tool.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<Layout title={tool.title} description={tool.description} jsonLd={jsonLd} crumbs={[{ label: tool.name, href: `${BASE}${tool.slug}/` }]}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={relatedFor(tool)}>
+    <slot />
+  </ToolPage>
+</Layout>
