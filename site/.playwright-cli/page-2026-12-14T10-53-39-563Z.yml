@@ -1,0 +1,192 @@
+- generic [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Oriz Security" [ref=e5] [cursor=pointer]:
+        - /url: /tools/security/
+        - generic [aria-hidden] [ref=e6]: O
+        - generic [ref=e7]: Oriz
+        - generic [ref=e8]: Security
+      - navigation "Sections" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Tools" [ref=e12] [cursor=pointer]:
+              - /url: /tools/
+          - listitem [ref=e13]:
+            - link "Security" [ref=e14] [cursor=pointer]:
+              - /url: /tools/security/
+          - listitem [ref=e15]:
+            - group [ref=e16]:
+              - generic "Tools" [ref=e17]
+      - generic [ref=e20]:
+        - button "Search Ctrl K" [ref=e21]:
+          - generic [ref=e25]: Search
+          - generic [ref=e26]: Ctrl K
+        - group [ref=e27]:
+          - generic "Theme" [ref=e28]
+    - generic [ref=e32]:
+      - heading "Search pages" [level=2] [ref=e33]
+      - paragraph [ref=e34]: Type to search pages and tools
+  - generic [ref=e35]:
+    - navigation "Security tools" [ref=e36]:
+      - list [ref=e37]:
+        - listitem [ref=e38]:
+          - link "Password generator" [ref=e39] [cursor=pointer]:
+            - /url: /tools/security/password/
+        - listitem [ref=e40]:
+          - link "Password strength checker" [ref=e41] [cursor=pointer]:
+            - /url: /tools/security/password-strength/
+        - listitem [ref=e42]:
+          - link "Hash generator" [ref=e43] [cursor=pointer]:
+            - /url: /tools/security/hash/
+        - listitem [ref=e44]:
+          - link "Encrypt and decrypt" [ref=e45] [cursor=pointer]:
+            - /url: /tools/security/encrypt/
+        - listitem [ref=e46]:
+          - link "2FA code generator (TOTP)" [ref=e47] [cursor=pointer]:
+            - /url: /tools/security/totp/
+    - main [ref=e48]:
+      - navigation "Breadcrumb" [ref=e49]:
+        - list [ref=e50]:
+          - listitem [ref=e51]:
+            - link "Tools" [ref=e52] [cursor=pointer]:
+              - /url: /tools/
+          - listitem [ref=e53]:
+            - link "Security" [ref=e56] [cursor=pointer]:
+              - /url: /tools/security/
+          - listitem [ref=e57]:
+            - generic [ref=e60]: Password generator
+      - generic [ref=e61]:
+        - heading "Password generator" [level=1] [ref=e62]
+        - paragraph [ref=e63]: Make strong random passwords with your browser. Nothing is sent anywhere.
+      - region "Password generator tool" [ref=e64]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - status [ref=e68]: p&@]YIq*St3<PTUtjZqn
+            - button "Copy" [ref=e69]
+            - button "Generate" [active] [ref=e70]
+          - generic [ref=e71]:
+            - generic [ref=e72]: "Length: 20"
+            - 'slider "Length: 20" [ref=e73]': "20"
+          - group "Characters" [ref=e74]:
+            - generic [ref=e76]:
+              - checkbox "Lowercase a-z" [checked] [ref=e77]
+              - text: Lowercase a-z
+            - generic [ref=e78]:
+              - checkbox "Uppercase A-Z" [checked] [ref=e79]
+              - text: Uppercase A-Z
+            - generic [ref=e80]:
+              - checkbox "Digits 0-9" [checked] [ref=e81]
+              - text: Digits 0-9
+            - generic [ref=e82]:
+              - checkbox "Symbols !#$%" [checked] [ref=e83]
+              - text: Symbols !#$%
+            - generic [ref=e84]:
+              - checkbox "Avoid look-alike characters" [ref=e85]
+              - text: Avoid look-alike characters
+          - paragraph [ref=e86]: "Entropy: about 129.8 bits."
+      - paragraph [ref=e87]: Runs fully in your browser. Your files and text never leave your device.
+      - region "How to use Password generator" [ref=e91]:
+        - heading "How to use Password generator" [level=2] [ref=e92]
+        - list [ref=e93]:
+          - listitem [ref=e94]:
+            - paragraph [ref=e95]: Step 1
+            - heading "Pick a length" [level=3] [ref=e96]
+            - paragraph [ref=e97]: Use at least 16 characters. Longer is stronger.
+          - listitem [ref=e98]:
+            - paragraph [ref=e99]: Step 2
+            - heading "Choose characters" [level=3] [ref=e100]
+            - paragraph [ref=e101]: Turn on lowercase, uppercase, digits and symbols as the site allows.
+          - listitem [ref=e102]:
+            - paragraph [ref=e103]: Step 3
+            - heading "Copy it" [level=3] [ref=e104]
+            - paragraph [ref=e105]: Press Copy and paste it into your password manager.
+      - region "Frequently asked questions" [ref=e106]:
+        - heading "Frequently asked questions" [level=2] [ref=e107]
+        - generic [ref=e108]:
+          - group [ref=e109]:
+            - generic [ref=e111] [cursor=pointer]:
+              - text: How is the password made?
+              - generic [aria-hidden] [ref=e112]: +
+          - group [ref=e113]:
+            - generic [ref=e115] [cursor=pointer]:
+              - text: Is the password stored or sent?
+              - generic [aria-hidden] [ref=e116]: +
+          - group [ref=e117]:
+            - generic [ref=e119] [cursor=pointer]:
+              - text: How long should a password be?
+              - generic [aria-hidden] [ref=e120]: +
+          - group [ref=e121]:
+            - generic [ref=e123] [cursor=pointer]:
+              - text: What does Avoid look-alike characters do?
+              - generic [aria-hidden] [ref=e124]: +
+      - region "Related tools" [ref=e125]:
+        - heading "Related tools" [level=2] [ref=e126]
+        - list [ref=e127]:
+          - listitem [ref=e128]:
+            - link "Password strength checker Check how strong a password is. The text stays in your browser." [ref=e129] [cursor=pointer]:
+              - /url: /tools/security/password-strength/
+              - generic [ref=e130]: Password strength checker
+              - generic [ref=e133]: Check how strong a password is. The text stays in your browser.
+          - listitem [ref=e134]:
+            - link "Hash generator MD5, SHA-1, SHA-256, SHA-384, SHA-512 and HMAC for text and files." [ref=e135] [cursor=pointer]:
+              - /url: /tools/security/hash/
+              - generic [ref=e136]: Hash generator
+              - generic [ref=e139]: MD5, SHA-1, SHA-256, SHA-384, SHA-512 and HMAC for text and files.
+          - listitem [ref=e140]:
+            - link "2FA code generator (TOTP) Make one-time codes from a base32 secret or an otpauth link. Works offline." [ref=e141] [cursor=pointer]:
+              - /url: /tools/security/totp/
+              - generic [ref=e142]: 2FA code generator (TOTP)
+              - generic [ref=e145]: Make one-time codes from a base32 secret or an otpauth link. Works offline.
+  - contentinfo [ref=e146]:
+    - generic [ref=e147]:
+      - generic [ref=e148]:
+        - paragraph [ref=e149]: ORIZ Security
+        - paragraph [ref=e150]: Password, hash, encryption and 2FA tools that run in your browser.
+      - 'navigation "Footer: Security" [ref=e151]':
+        - paragraph [ref=e152]: Security
+        - list [ref=e153]:
+          - listitem [ref=e154]:
+            - link "Tools" [ref=e155] [cursor=pointer]:
+              - /url: /tools/
+          - listitem [ref=e156]:
+            - link "Security" [ref=e157] [cursor=pointer]:
+              - /url: /tools/security/
+      - 'navigation "Footer: Tools" [ref=e158]':
+        - paragraph [ref=e159]: Tools
+        - list [ref=e160]:
+          - listitem [ref=e161]:
+            - link "Password generator" [ref=e162] [cursor=pointer]:
+              - /url: /tools/security/password/
+          - listitem [ref=e163]:
+            - link "Password strength checker" [ref=e164] [cursor=pointer]:
+              - /url: /tools/security/password-strength/
+          - listitem [ref=e165]:
+            - link "Hash generator" [ref=e166] [cursor=pointer]:
+              - /url: /tools/security/hash/
+          - listitem [ref=e167]:
+            - link "Encrypt and decrypt" [ref=e168] [cursor=pointer]:
+              - /url: /tools/security/encrypt/
+          - listitem [ref=e169]:
+            - link "2FA code generator (TOTP)" [ref=e170] [cursor=pointer]:
+              - /url: /tools/security/totp/
+      - 'navigation "Footer: More" [ref=e171]':
+        - paragraph [ref=e172]: More
+        - list [ref=e173]:
+          - listitem [ref=e174]:
+            - link "Oriz home" [ref=e175] [cursor=pointer]:
+              - /url: https://oriz.in/
+      - 'navigation "Footer: Legal" [ref=e176]':
+        - paragraph [ref=e177]: Legal
+        - list [ref=e178]:
+          - listitem [ref=e179]:
+            - link "Privacy policy" [ref=e180] [cursor=pointer]:
+              - /url: /legal/privacy/
+          - listitem [ref=e181]:
+            - link "Terms of use" [ref=e182] [cursor=pointer]:
+              - /url: /legal/terms/
+          - listitem [ref=e183]:
+            - link "Cookie policy" [ref=e184] [cursor=pointer]:
+              - /url: /legal/cookies/
+    - paragraph [ref=e185]: © 2026 Oriz by Chirag Singhal. Nothing you type is uploaded.
