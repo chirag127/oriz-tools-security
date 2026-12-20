@@ -1,13 +1,14 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
 import Layout from '~/layouts/Layout.astro';
-import { BASE, getTool, relatedFor } from '~/data/tools';
+import { getTool, relatedFor, toolHref } from '~/data/tools';
 
 interface Props {
   slug: string;
 }
 const tool = getTool(Astro.props.slug);
-const url = `https://oriz.in${BASE}${tool.slug}/`;
+const url = `https://oriz.in${toolHref(tool.slug)}`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -20,10 +21,19 @@ const jsonLd = [
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
 ];
+const related = relatedFor(tool);
 ---
 
-<Layout title={tool.title} description={tool.description} jsonLd={jsonLd} crumbs={[{ label: tool.name, href: `${BASE}${tool.slug}/` }]}>
-  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={relatedFor(tool)}>
+<Layout title={tool.title} description={tool.description} jsonLd={jsonLd} crumbs={[{ label: tool.name, href: toolHref(tool.slug) }]}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs}>
     <slot />
   </ToolPage>
+  {
+    related.length > 0 && (
+      <section aria-labelledby="related" class="mt-12 space-y-4">
+        <h2 id="related" class="text-2xl font-semibold">Related tools</h2>
+        <CardGrid items={related} cols={3} label="Related tools" />
+      </section>
+    )
+  }
 </Layout>

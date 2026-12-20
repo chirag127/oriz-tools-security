@@ -1,19 +1,30 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { GaugeIcon, HashIcon, KeyRoundIcon, LockIcon, TimerIcon } from 'lucide-react';
 import Layout from '~/layouts/Layout.astro';
-import { BASE, TOOLS } from '~/data/tools';
+import { TOOLS, toolHref } from '~/data/tools';
+
+// Card icon per tool slug.
+const icons = new Map([
+  ['password', KeyRoundIcon],
+  ['password-strength', GaugeIcon],
+  ['hash', HashIcon],
+  ['encrypt', LockIcon],
+  ['totp', TimerIcon],
+]);
+const cards = TOOLS.map((t) => ({
+  title: t.name,
+  href: toolHref(t.slug),
+  description: t.tagline,
+  icon: icons.get(t.slug),
+  arrow: true,
+}));
 ---
 
 <Layout title="Security Tools: Password, Hash, Encrypt, 2FA | ORIZ" description="Free security tools that run in your browser: password generator, strength checker, hash, AES encryption and TOTP codes.">
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Security tools</h1>
   <p class="mt-2 text-lg text-muted-foreground">Everything runs on your device. Nothing is uploaded.</p>
-  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-    {TOOLS.map((t) => (
-      <li>
-        <a href={`${BASE}${t.slug}/`} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
-          <span class="font-semibold">{t.name}</span>
-          <span class="text-sm text-muted-foreground">{t.tagline}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div class="mt-6">
+    <CardGrid items={cards} cols={3} label="Security tools" />
+  </div>
 </Layout>

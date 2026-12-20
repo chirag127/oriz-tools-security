@@ -4,8 +4,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["vitest/globals"],
-    "baseUrl": ".",
-    "paths": { "~/*": ["src/*"] }
+    "paths": { "~/*": ["./src/*"] }
   },
   "include": [".astro/types.d.ts", "src/**/*", "tests/**/*"],
   "exclude": ["node_modules", "out"]

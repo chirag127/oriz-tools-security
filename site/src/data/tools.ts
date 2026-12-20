@@ -187,9 +187,12 @@ export function getTool(slug: string): SecurityTool {
   return t;
 }
 
+export const toolHref = (slug: string): string => `${BASE}${slug}/`;
+
+/** Related tools as kit link card items. */
 export function relatedFor(tool: SecurityTool) {
   return tool.related.map(s => {
     const r = getTool(s);
-    return { name: r.name, tagline: r.tagline, href: `${BASE}${r.slug}/` };
+    return { title: r.name, description: r.tagline, href: toolHref(r.slug), arrow: true };
   });
 }
