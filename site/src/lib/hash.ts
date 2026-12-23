@@ -44,8 +44,9 @@ export async function hmac(message: string, key: string, algo: HmacAlgo, enc: En
   return encode(new Uint8Array(sig), enc);
 }
 
-/** Compare a computed digest with a pasted one, ignoring case, spaces and a 0x prefix. */
-export function digestsMatch(a: string, b: string): boolean {
+/** Compare Base64 exactly; ignore case, spaces and a 0x prefix for hexadecimal. */
+export function digestsMatch(a: string, b: string, enc: Encoding): boolean {
+  if (enc === 'base64') return a.length > 0 && a === b;
   const norm = (s: string) => s.trim().replace(/^0x/i, '').replace(/\s+/g, '').toLowerCase();
   const x = norm(a);
   const y = norm(b);

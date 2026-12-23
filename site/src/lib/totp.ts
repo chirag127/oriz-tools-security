@@ -53,8 +53,10 @@ export function parseOtpAuth(text: string): OtpAuthUri | null {
   const t = text.trim();
   if (!/^otpauth:\/\/totp\//i.test(t)) return null;
   let url: URL;
+  let label: string;
   try {
     url = new URL(t);
+    label = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
   } catch {
     return null;
   }
@@ -65,7 +67,6 @@ export function parseOtpAuth(text: string): OtpAuthUri | null {
     .replace('SHA', 'SHA-')
     .replace('SHA--', 'SHA-');
   const algo: TotpAlgo = algoRaw === 'SHA-256' || algoRaw === 'SHA-512' ? algoRaw : 'SHA-1';
-  const label = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
   const [labelIssuer, labelAccount] = label.includes(':') ? label.split(/:(.*)/s) : [undefined, label];
   return {
     secret,

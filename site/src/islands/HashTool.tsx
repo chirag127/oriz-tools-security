@@ -55,7 +55,7 @@ export default function HashTool() {
     };
   }, [text, file, algo, enc, useHmac, key]);
 
-  const matchState = expected.trim() ? (digestsMatch(out, expected) ? 'match' : 'differ') : 'none';
+  const matchState = expected.trim() ? (digestsMatch(out, expected, enc) ? 'match' : 'differ') : 'none';
 
   return (
     <div className="space-y-4">

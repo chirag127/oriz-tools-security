@@ -46,7 +46,16 @@ describe('hash', () => {
     expect(await hmac('what do ya want for nothing?', 'Jefe', 'SHA-256')).toBe(
       '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843',
     ));
-  it('compares digests loosely', () => expect(digestsMatch('0xABCD ef', 'abcdef')).toBe(true));
+  it('compares hexadecimal digests loosely', () => expect(digestsMatch('0xABCD ef', 'abcdef', 'hex')).toBe(true));
+  it('compares Base64 digests exactly', () => {
+    expect(digestsMatch('AbCd+/==', 'aBcD+/==', 'base64')).toBe(false);
+    expect(digestsMatch('0xAA', 'AA', 'base64')).toBe(false);
+    expect(digestsMatch('AbCd+/==', 'AbCd+/==', 'base64')).toBe(true);
+    expect(digestsMatch('AbCd+/==', ' AbCd+/== ', 'base64')).toBe(false);
+  });
+  it.each(['hex', 'base64'] as const)('does not match empty %s digests', enc => {
+    expect(digestsMatch('', '', enc)).toBe(false);
+  });
 });
 
 describe('encrypt', () => {
@@ -76,6 +85,14 @@ describe('totp', () => {
   it('parses an otpauth link', () => {
     const r = parseOtpAuth('otpauth://totp/Example:alice@x.com?secret=JBSWY3DPEHPK3PXP&issuer=Example&digits=8&algorithm=SHA256');
     expect(r).toMatchObject({ secret: 'JBSWY3DPEHPK3PXP', issuer: 'Example', digits: 8, algo: 'SHA-256', account: 'alice@x.com' });
+  });
+  it.each(['%', '%GG', '%E0%A4%A', '%FF'])('rejects a malformed percent-encoded OTP label: %s', label => {
+    expect(parseOtpAuth(`otpauth://totp/${label}?secret=JBSWY3DPEHPK3PXP`)).toBeNull();
+  });
+  it('decodes a valid percent-encoded OTP label', () => {
+    expect(parseOtpAuth('otpauth://totp/Example%3Aalice%40example.invalid?secret=JBSWY3DPEHPK3PXP')).toMatchObject({
+      issuer: 'Example', account: 'alice@example.invalid', secret: 'JBSWY3DPEHPK3PXP',
+    });
   });
   it('rejects bad base32', async () => await expect(totp('!!!!')).rejects.toThrow());
 });
