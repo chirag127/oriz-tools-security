@@ -46,7 +46,7 @@ export default function PasswordTool() {
       <div className="flex flex-wrap items-center gap-2">
         <output
           aria-live="polite"
-          className="min-h-10 flex-1 break-all rounded-md border bg-muted px-3 py-2 font-mono text-lg"
+          className="min-h-10 min-w-0 flex-1 break-all rounded-md border bg-muted px-3 py-2 font-mono text-lg"
           data-testid="password-output"
         >
           {pw || error}

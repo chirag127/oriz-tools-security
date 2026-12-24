@@ -38,10 +38,10 @@ describe.each(pages)('page /tools/security/%s', (page) => {
     for (const heading of ['Passwords', 'Hashing and encryption', 'Two-factor codes']) expect(html).toContain(heading);
   });
 
-  it('has the kit footer with the AGPL license and the Cookies link', () => {
-    expect(footer).toContain('AGPL-3.0-or-later');
+  it('has the kit footer with the MIT license and the Cookies link', () => {
+    expect(footer).toContain('MIT');
     expect(footer).toContain('href="/legal/cookies/">Cookies</a>');
-    expect(html).not.toMatch(/\bMIT\b/);
+    expect(html).not.toMatch(/\bAGPL\b/);
     expect(html).not.toMatch(/Cookie policy/i);
   });
 

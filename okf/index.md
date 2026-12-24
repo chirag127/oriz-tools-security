@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-tools-security knowledge"
 description: "Repository scope, commands, and navigation for oriz-tools-security within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-tools-security knowledge

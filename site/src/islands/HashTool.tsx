@@ -73,7 +73,7 @@ export default function HashTool() {
         <Label htmlFor="hash-file">Or a file (not used with HMAC)</Label>
         <Input id="hash-file" type="file" onChange={e => setFile(e.target.files?.[0] ?? null)} />
         {file && (
-          <button type="button" className="text-sm underline" onClick={() => setFile(null)}>
+          <button type="button" className="max-w-full rounded-md text-left text-sm underline underline-offset-4 [overflow-wrap:anywhere] hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" onClick={() => setFile(null)}>
             Clear file ({file.name})
           </button>
         )}
@@ -113,7 +113,7 @@ export default function HashTool() {
           <output
             id="hash-out"
             aria-live="polite"
-            className="min-h-10 flex-1 break-all rounded-md border bg-muted px-3 py-2 font-mono text-sm"
+            className="min-h-10 min-w-0 flex-1 break-all rounded-md border bg-muted px-3 py-2 font-mono text-sm"
             data-testid="hash-output"
           >
             {out}

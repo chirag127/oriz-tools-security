@@ -60,9 +60,10 @@ export default function TotpTool() {
     <div className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="totp-secret">Base32 secret or otpauth link</Label>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             id="totp-secret"
+            className="min-w-0 flex-1"
             value={input}
             autoComplete="off"
             spellCheck={false}
@@ -111,8 +112,8 @@ export default function TotpTool() {
           {error}
         </p>
       )}
-      <div aria-live="off" className="flex items-center gap-4">
-        <output className="font-mono text-4xl tracking-widest" data-testid="totp-code">
+      <div aria-live="off" className="flex flex-wrap items-center gap-4">
+        <output className="min-w-0 break-words font-mono text-3xl tabular-nums tracking-wider sm:text-4xl sm:tracking-widest" data-testid="totp-code">
           {code ? `${code.slice(0, Math.ceil(code.length / 2))} ${code.slice(Math.ceil(code.length / 2))}` : '------'}
         </output>
         <CopyButton text={code} />
