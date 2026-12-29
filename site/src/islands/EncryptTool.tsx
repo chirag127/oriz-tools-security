@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { decryptBytes, decryptText, encryptBytes, encryptText } from '~/lib/encrypt';
 import CopyButton from './CopyButton';
 

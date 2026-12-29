@@ -21,7 +21,7 @@ const part = (html: string, tag: string, attr: string): string => {
 describe.each(pages)('page /tools/security/%s', (page) => {
   const html = read(page);
   const header = part(html, 'header', ' data-oriz-header');
-  const footer = part(html, 'footer', ' class="mt-16 border-t"');
+  const footer = part(html, 'footer', '');
 
   it('uses the kit header with no pills and nothing sticky', () => {
     expect(header).not.toBe('');

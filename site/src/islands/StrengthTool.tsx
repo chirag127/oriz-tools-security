@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { Progress } from '@chirag127/oriz-shell/ui/progress';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Progress } from '@chirag127/oriz-ui/progress';
 import { estimateStrength } from '~/lib/password';
 
 export default function StrengthTool() {

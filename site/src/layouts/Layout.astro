@@ -1,6 +1,7 @@
 ---
 import '~/styles/global.css';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
+import { LEGAL_LINKS, ORIZ_LICENSE } from '@chirag127/oriz-brand';
 import { BASE, toolHref, TOOLS } from '~/data/tools';
 
 interface Props {
@@ -33,9 +34,11 @@ const breadcrumbs = [{ label: 'Tools', href: '/tools/' }, { label: 'Security', h
   siteUrl="https://oriz.in"
   jsonLd={jsonLd}
   breadcrumbs={breadcrumbs}
-  header={{ name: 'Oriz Security', homeHref: BASE, section: 'Security', nav, tools }}
+  header={{ name: 'Oriz Security', homeHref: BASE, nav, tools }}
   sidebar={sidebar}
   footer={{
+    license: ORIZ_LICENSE,
+    legal: LEGAL_LINKS,
     name: 'Oriz Security',
     blurb: 'Password, hash, encryption and 2FA tools that run in your browser.',
     sectionTitle: 'Security',

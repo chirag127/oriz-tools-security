@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Button } from '@chirag127/oriz-ui/button';
 
 export default function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);

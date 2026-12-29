@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import {
   digestsMatch,
   HASH_ALGOS,
